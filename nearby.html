@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/css/navbar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Added Favicon -->
+    <link rel="shortcut icon" href="ambulance.png" type="image/x-icon" />
+    <title>Find Nearby Hospital</title>
+    <div class="gtranslate_wrapper"></div>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f7f7f7;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .main_container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            background-color: #259ee9;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #00BFFF;
+        }
+
+        #searchInput {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .hospital-card {
+            background-color: #e7f3fe;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-size: large;
+        }
+
+        .hospital-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            color: rgb(178, 233, 233);
+        }
+
+        .hospital-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .hospital-card a {
+            display: block;
+            margin: 10px 0 5px 0;
+            text-decoration: none;
+            color: #050505;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .hospital-card p {
+            color: #676262;
+        }
+
+        .dark-mode .logo img {
+            filter: brightness(10);
+            /* Inverts the color to make it white */
+        }
+
+        .dark-mode h1,
+        .dark-mode h2 {
+            color: #e7f3fe;
+        }
+        footer {
+      background-color: #C4D7FF;
+      color: #f3f4f6;
+      text-align: center;
+      padding: 15px 0;
+      width: 100%;
+    }
+    footer a{
+      text-decoration: none;
+      color: #f3f4f6;
+    }
+
+    .checkbtn {
+      font-size: 30px;
+      color: #333;
+      float: right;
+      line-height: 80px;
+      margin-right: 40px;
+      cursor: pointer;
+      display: none;
+
+    }
+
+    #check {
+      display: none;
+    }
+
+    /* Added the hover animation on the footer social icons */
+    .social-icon {
+      transition: transform 0.3s ease;
+      /* Smooth transition effect */
+    }
+
+    .social-icon:hover {
+      transform: scale(1.3);
+      /* Scale the element to 1.3 times its size */
+    }
+
+    .fa-facebook:hover {
+      color: blue;
+      /* Icon color change to blue on hover */
+    }
+
+    .fa-x-twitter:hover {
+      color: black;
+      /* Icon color change to black on hover */
+    }
+
+    .fa-instagram:hover {
+      color: orangered;
+      /* Icon color change to orangered on hover */
+    }
+
+    .fa-linkedin-in:hover {
+      color: rgb(16, 13, 195);
+      /* Icon color change to rgb(16, 13, 195) on hover */
+    }
+
+    .feature p {
+      color: #555;
+    }
+
+    .team-feature {
+      background-color: #e7ffe7;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      text-align: left;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      grid-column: 1 / -1;
+    }
+
+    .team-feature img {
+      width: 150px;
+      height: auto;
+      margin-right: 20px;
+      border-radius: 10px;
+    }
+
+    .contact-feature {
+      background-color: #f2e4aa;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      text-align: left;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      grid-column: 1 / -1;
+    }
+
+    .contact-feature img {
+      width: 150px;
+      height: auto;
+      margin-right: 20px;
+      border-radius: 10px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+
+
+    .container {
+      width: 98vw;
+    }
+
+    #contact-hvr:hover {
+      background: none;
+    }
+
+    </style>
+</head>
+
+<body>
+    <!-- pre loader -->
+    <div id="preloader">
+        <div class="wrapper">
+            <div class="box-wrap">
+                <div class="box one"></div>
+                <div class="box two"></div>
+                <div class="box three"></div>
+                <div class="box four"></div>
+                <div class="box five"></div>
+                <div class="box six"></div>
+            </div>
+    </div>
+
+    <div class="container" id="container">
+
+        <div class="logo">
+            <div class="brand-name">
+              <span class="letter red" style="--letter-index: 1;">J</span>
+              <span class="letter red" style="--letter-index: 2;">e</span>
+              <span class="letter red" style="--letter-index: 3;">e</span>
+              <span class="letter red" style="--letter-index: 4;">v</span>
+              <span class="letter red" style="--letter-index: 3;">a</span>
+              <span class="letter red" style="--letter-index: 3;">n</span>
+              <span class="letter" style="--letter-index: 5;">P</span>
+              <span class="letter" style="--letter-index: 6;">a</span>
+              <span class="letter" style="--letter-index: 7;">t</span>
+              <span class="letter" style="--letter-index: 8;">h</span>
+    
+            </div>
+            <img src="images/logo2-w.webp" alt="Ambulance Monitoring System Logo" style="width: 80px; height: auto" />
+        </div>
+        <nav class="menu">
+            <ul>
+                <li>
+                    <a href="#container" style="color: #333;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.34314 11.5858L12 5.92893M12 5.92893L17.6568 11.5858M12 5.92893V18.0711"
+                                stroke="currentColor">
+                            </path>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="index.html" id="home-link" class="menu_links" data-link="Home">
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="features.html" id="features-link" class="menu_links" data-link="Features">
+                        <span>Features</span></a>
+                </li>
+                <li>
+                    <a href="team.html" id="team-link" class="menu_links" data-link="Team">
+                        <span>Team</span></a>
+                </li>
+                <li>
+                    <a href="contact.html" id="contact-link" class="menu_links" data-link="Contact">
+                        <span>Contact</span></a>
+                </li>
+                <li>
+                    <a href="feedback.html" id="feedback-link" class="menu_links" data-link="Feedback">
+                        <span>Feedback</span></a>
+                </li>
+                <li>
+                    <a href="nearby.html" id="nearby-link" class="menu_links" data-link="Nearby">
+                        <span>Nearby</span></a>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+    <button class="light-dark-btn dark-mode-toggle" id="dark-mode-button">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+    <script>
+        // Select the button by its ID
+        const darkModeButton = document.getElementById('dark-mode-button');
+
+        // Add an event listener for the 'click' event
+        darkModeButton.addEventListener('click', () => {
+            // Toggle the 'dark-mode' class on the body element
+            document.body.classList.toggle('dark-mode');
+
+            // Save the dark mode preference in localStorage
+            if (document.body.classList.contains('dark-mode')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check localStorage for saved theme preference on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        });
+    </script>
+    <h1>Find Nearby Hospital</h1>
+    <h2>Track or call an ambulance and check nearby hospitals for emergency services</h2>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search hospitals by name or location...">
+    </div>
+
+    <div class="main_container" id="hospitalContainer">
+        <!-- Hospital cards will be dynamically added here -->
+    </div>
+
+    <script>
+        // Hospital data
+        const hospitals = [
+            {
+                name: "Ruby Hall Clinic",
+                location: "40, Sasoon Road, Pune-411001",
+                image: "https://rubyhall.com/img/gallery-3.jpg",
+                link: "https://www.google.com/maps/place/Ruby+Hall+Clinic/@18.5294772,73.8714045,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c065144d8edf:0x3703b8095866c54b!8m2!3d18.5294772!4d73.8739794",
+                phone: "+912066455555"
+            },
+            {
+                name: "Jehangir Hospital",
+                location: "32, Sasoon Road, Pune-411001",
+                image: "https://lh3.googleusercontent.com/gps-cs-s/AB5caB9AfX2L_gC7YmHDn5voRKpceGaZBaFA1naKWQNAqD7kILkFkKRNyttEF3RScxzpNvoXqKTetEzomVuXa6SoIIXHr2B76Fgd1lg8nu5KAufdrcLE3qdSrMaOzib6C3GsBQ-QGB3R=s680-w680-h510",
+                link: "https://www.google.com/maps/place/Jehangir+Hospital/@18.5236372,73.8686543,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c067775b9c1d:0x40b8f7546c9c2a18!8m2!3d18.5236372!4d73.8712292",
+                phone: "+912066819999"
+            },
+            {
+                name: "Deenanath Mangeshkar Hospital",
+                location: "Erandwane, Pune-411004",
+                image: "data:image/jpeg;base64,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",
+                link: "https://www.google.com/maps/place/KEM+Hospital/@18.5236372,73.8686543,17z/data=!4m6!3m5!1s0x3bc2c0696d465dd7:0x7c1d64953fb18f4!8m2!3d18.5165372!4d73.8652292",
+                phone: "+912026127200"
+            },
+            {
+                name: "Poona Hospital",
+                location: "LBS Road, Pune-411001",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTllECBmjN5RogioS13FPoy1C0jJmUMeYVwTRTj0LuIIw&s",
+                link: "https://www.google.com/maps/place/Poona+Hospital+%26+Research+Centre/@18.5165372,73.8552292,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c069b8ada1b9:0x8c066f8702e3e1c9!8m2!3d18.5165372!4d73.8578041",
+                phone: "+912024338000"
+            },
+            {
+                name: "Sancheti Hospital",
+                location: "Shivajinagar, Pune-411005",
+                image: "https://images1-fabric.practo.com/practices/671829/sancheti-hospital-pune-5b868dd5ab1fc.jpg",
+                link: "https://www.google.com/maps/place/Sancheti+Hospital/@18.5283362,73.8466543,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c065d2294dd1:0x9b52b8e23b863cba!8m2!3d18.5283362!4d73.8492292",
+                phone: "+912025539090"
+            },
+            {
+                name: "Bharati Hospital",
+                location: "Dhankawadi, Pune-411043",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJkoD64aS65v5Jtmx5rNuPyUnVlJGLxA3N9g&s",
+                link: "https://www.google.com/maps/place/Bharati+Hospital/@18.4583362,73.8516543,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2ebd5b5b5b5b5:0x5b5b5b5b5b5b5b5b!8m2!3d18.4583362!4d73.8542292",
+                phone: "+912024338000"
+            },
+            {
+                name: "Columbia Asia Hospital",
+                location: "Kharadi, Pune-411014",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY0HA96V0A2Ml4i5g9fzogyBjsmPLmVv1D1osDnhjEy4VnLyTjfvIVl0BDgNj5EOZ-DLY&usqp=CAU",
+                link: "https://www.google.com/maps/place/Manipal+Hospital+Kharadi,+Pune/@18.5483362,73.9316543,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c1b5b5b5b5b5:0x5b5b5b5b5b5b5b5b!8m2!3d18.5483362!4d73.9342292",
+                phone: "+912071989999"
+            },
+            {
+                name: "Noble Hospital",
+                location: "Hadapsar, Pune-411028",
+                image: "https://content.jdmagicbox.com/comp/pune/y5/020pxx20.xx20.170511130736.k2y5/catalogue/dr-rahul-sawant-noble-hospital-hadapsar-pune-cardiothoracic-surgeons-ZVNOrjplDI.jpg",
+                link: "https://www.google.com/maps/place/Noble+Hospital/@18.5083362,73.9216543,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c1b5b5b5b5b5:0x5b5b5b5b5b5b5b5b!8m2!3d18.5083362!4d73.9242292",
+                phone: "+912027160000"
+            },
+            {
+                name: "Aditya Birla Hospital",
+                location: "Thergaon, Pune-411033",
+                image: "https://static.toiimg.com/thumb/msid-81226220,width-1280,height-720,imgsize-940584,resizemode-6,overlay-toi_sw,pt-32,y_pad-40/photo.jpg",
+                link: "https://www.google.com/maps/place/Aditya+Birla+Memorial+Hospital/@18.6183362,73.7916543,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2b5b5b5b5b5b5:0x5b5b5b5b5b5b5b5b!8m2!3d18.6183362!4d73.7942292",
+                phone: "+912030717777"
+            },
+            {
+                name: "Vishwaraj Hospital",
+                location: "Loni Kalbhor, Pune-411033",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrtzHUNwjtSIclrfMFEx7xQbRIPLK8et_rHQ&s",
+                link: "https://www.google.com/maps/place/Aditya+Birla+Memorial+Hospital/@18.6183362,73.7916543,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2b5b5b5b5b5b5:0x5b5b5b5b5b5b5b5b!8m2!3d18.6183362!4d73.7942292",
+                phone: "+919764080357"
+            }
+        ];
+
+        function createHospitalCard(hospital) {
+            return `
+        <div class="hospital-card">
+            <a href="${hospital.link}" target="_blank">
+                <img src="${hospital.image}" alt="${hospital.name}">
+            </a>
+            <a href="${hospital.link}" target="_blank">${hospital.name}</a>
+            <p>Location: ${hospital.location}</p>
+            <button class="button" onclick="window.location.href='tel:${hospital.phone}'">Call Now</button>
+        </div>
+    `;
+        }
+
+
+        function renderHospitals(hospitalsToRender) {
+            const container = document.getElementById('hospitalContainer');
+            container.innerHTML = hospitalsToRender.map(createHospitalCard).join('');
+        }
+
+        function filterHospitals(searchTerm) {
+            return hospitals.filter(hospital =>
+                hospital.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                hospital.location.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+            const searchTerm = e.target.value;
+            const filteredHospitals = filterHospitals(searchTerm);
+            renderHospitals(filteredHospitals);
+        });
+
+        // Initial render
+        renderHospitals(hospitals);
+    </script>
+
+     <!-- footer start here -->
+  <footer class="fot">
+
+
+    <div class="l1">
+      <h2>About</h2>
+      <p>JeevanPath is ambulance tracking site which helps you to find the nearest hospitals and get access to nearest
+        ambulances and save lives</p>
+    </div>
+
+
+    <div class="l2">
+      <div>
+        <h2 style="margin-left: 1vw;">Useful link</h2>
+        <p><a href="index.html">Home</a></p>
+        <p style="margin-left: 1.3vw;"><a href="features.html">Features</a></p>
+        <p><a href="team.html">Team</a></p>
+        <p style="margin-left: 3.5vw;"><a href="privacy.html">Privacy Policy</a></p>
+        <p style="margin-left: 4.5vw;"><a href="terms.html">Terms of Service</a></p>
+      </div>
+      <div class="l21">
+        <h2>Help Desk</h2>
+        <p><a href="contact.html">Support</a></p>
+        <p><a href="contact.html">Contact Us</a></p>
+        <p><a href="#faq-section">FAQ</a></p>
+        <p><a href="nearby.html">Near by</a></p>
+        <p><a href="contact.html">Phone</a></p>
+      </div>
+    </div>
+
+      <!-- Newsletter Subscription -->
+      <div style="min-width: 200px; margin-bottom: 20px;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 10px; color: darkorange;">
+          Subscribe to Our Newsletter</h3>
+        <form id="newsletter-form" novalidate>
+          <i class="fas fa-envelope" style="position: absolute; bottom: -142.6rem; right: 18.3rem; color: rgb(129, 128, 128); font-size: 13px;"></i>
+          <input type="email" placeholder="Your Email" style="padding: 10px; width: 80%; border: none; border-radius: 7px; padding-left: 27px;"
+            required><br><br>
+          <button type="submit"
+            style="background-color: #e81a1a; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px;">Subscribe</button>
+        </form>
+        <!-- Toast Notification -->
+        <div id="toast"
+          style="display: none; position: fixed; bottom: 20px; right: 60px; background-color: #333; color: white; padding: 10px; border-radius: 5px; z-index: 1000;">
+        </div>
+      </div>
+    </div>
+  <script>
+    function showToast(message,type) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = "block"; // Show the toast
+      toast.style.backgroundColor = type==='success' ? 'green':'red'
+      toast.style.color = 'white';
+      setTimeout(() => {
+        toast.style.display = "none"; // Hide after 3 seconds
+      }, 3000);
+    }
+
+    document.getElementById('newsletter-form').addEventListener('submit', function (event) {
+      event.preventDefault(); // Prevent form submission
+      const emailInput = this.querySelector('input[type="email"]');
+      const email = emailInput.value;
+
+      // Basic email validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (emailPattern.test(email)) {
+        showToast("Thank you for subscribing!",'success'); // Show success message
+        emailInput.value = ""; // Clear the input field
+      } else {
+        showToast("Please enter a valid email address.",'error'); // Show error message
+      }
+    });
+  </script>
+  </footer>
+  <style>
+    .fot {
+      display: flex;
+      height: 40vh;
+      width: 100%;
+      background-color: #25242a;
+    }
+
+    .l1 {
+      width: 30vw;
+    }
+
+    .l2 {
+      display: flex;
+      width: 40vw;
+      margin-left: 8vw;
+    }
+
+    .l21 {
+      margin-left: 9vw;
+    }
+
+    h2 {
+      color: darkorange;
+    }
+
+    .l1 p {
+      font-size: 1vw;
+      padding: 1vw;
+      color: white;
+    }
+
+    .l2 p {
+      font-size: 1vw;
+      padding: .5vw;
+      color: white;
+      justify-content: first baseline;
+      margin-top: -1vw;
+    }
+
+    .con {
+      margin-left: .9vw;
+    }
+
+    .l21 p {
+      font-size: 1vw;
+      padding: .5vw;
+      color: white;
+      justify-content: first baseline;
+      margin-top: -1vw;
+    }
+
+    .social-icons a {
+
+      background: darkorange;
+      width: 40px;
+      height: 40px;
+      display: inline-block;
+      margin-right: 4px;
+
+    }
+
+    .social-icons a i {
+      color: #e7f2f4;
+      padding: 13px 12px;
+      height: 20px;
+    }
+
+
+    @media (max-width: 768px) {
+      .fot {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        margin-right: 12vw;
+      }
+
+      .l1 h2 {
+        font-size: 10vw;
+        margin-left: 33vw;
+        margin-top: -1vw;
+      }
+
+      .l1 p {
+        font-size: 4vw;
+        width: 90vw;
+        padding: 5vw;
+        margin-right: 5vw;
+        margin-top: -8vw;
+      }
+
+      .l2 {
+        display: flex;
+        flex-direction: row;
+      }
+
+      .l2 h2 {
+        font-size: 5vw;
+        width: 30vw;
+      }
+
+      .l2 p {
+        font-size: 3vw;
+      }
+
+      .l21 {
+        margin-left: 19vw;
+      }
+
+      .l3 {
+        margin-left: -17vw;
+      }
+    }
+  </style>
+
+    <button id="scrollToTopBtn" class="scroll-top" aria-label="Scroll to top">
+        <div class="scroll-top-icon">
+            <i class="fa-solid fa-arrow-up"></i>
+        </div>
+        <svg class="progress-ring" width="60" height="60">
+            <circle class="progress-ring__circle" stroke="#ffffff" stroke-width="4" fill="transparent" r="28" cx="30"
+                cy="30"></circle>
+        </svg>
+    </button>
+    <style>
+        .scroll-top {
+            position: fixed;
+            right: 1.6%;
+            background: linear-gradient(100deg, #1ca6f0, #3c7aff, #05deff);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 69, 159, 0.4);
+            overflow: visible;
+            z-index: 10;
+            bottom: 75px;
+            /* Ensure button is on top */
+        }
+    
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+    
+        .scroll-top:hover {
+            transform: scale(1.1);
+            /* Subtle scaling instead of expanding */
+            box-shadow: 0 8px 20px rgba(255, 69, 159, 0.6);
+            /* Slightly larger shadow */
+        }
+    
+        .scroll-top:active {
+            transform: scale(1.05);
+            /* Minor scale reduction on click */
+        }
+    
+        .scroll-top-icon {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+    
+        .scroll-top:hover .scroll-top-icon {
+            transform: translateY(-3px);
+        }
+    
+        /* Progress Ring Styling */
+        .progress-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            /* To start from the top */
+        }
+    
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform-origin: 50% 50%;
+        }
+    
+        /* Pulse Animation */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 5px 15px rgba(255, 69, 159, 0.4);
+            }
+    
+            50% {
+                box-shadow: 0 5px 15px rgba(255, 69, 159, 0.7);
+            }
+    
+            100% {
+                box-shadow: 0 5px 15px rgba(255, 69, 159, 0.4);
+            }
+        }
+    
+        .scroll-top:hover {
+            animation: pulse 1.5s infinite;
+        }
+    
+        .scroll-top.show {
+            animation: none;
+            /* No animation when showing the button */
+        }
+    
+        .scroll-top.show:hover {
+            animation: pulse 1.5s infinite;
+            /* Pulse on hover */
+        }
+    </style>
+    <script>
+        // Get the button
+        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+        const progressCircle = document.querySelector(".progress-ring__circle");
+        const radius = progressCircle.r.baseVal.value;
+        const circumference = 2 * Math.PI * radius;
+    
+        // Set the circle progress properties
+        progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+        progressCircle.style.strokeDashoffset = circumference;
+    
+        // Function to show or hide the button based on scroll position
+        function toggleScrollButton() {
+            if (window.scrollY > 100) {
+                scrollToTopBtn.classList.add("show");
+            } else {
+                scrollToTopBtn.classList.remove("show");
+            }
+        }
+    
+        // Function to set the scroll progress on the button ring
+        function setProgress(percent) {
+            const offset = circumference - (percent / 100) * circumference;
+            progressCircle.style.strokeDashoffset = offset;
+        }
+    
+        // Listen for scroll events to update button visibility and progress
+        window.addEventListener("scroll", () => {
+            toggleScrollButton();
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            setProgress(scrollPercent);
+        });
+    
+        // Smooth scroll to top when the button is clicked
+        scrollToTopBtn.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+      </script>
+
+</body>
+
+</html>

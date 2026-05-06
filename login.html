@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Signup</title>
+  <link rel="stylesheet" href="preloaderStyle.css">
+  <link rel="stylesheet" href="src/css/login.css" />
+  <link rel="shortcut icon" href="ambulance.png" type="image/x-icon" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    .Login {
+      position: relative;
+      height: 100vh;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      width: 100vw;
+      overflow: hidden;
+    }
+    .Login__img {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      min-width: 100vw;
+      min-height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none; /* Prevents video from blocking clicks */
+    }
+    .main {
+      position: relative;
+      z-index: 1;
+      width: 350px;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+      padding: 40px 30px 30px 30px;
+      margin: 0 auto;
+    }
+    .loginf, .signupf {
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      position: static;
+      width: 100%;
+      transition: .85s ease-in-out;
+      z-index: 1;
+    }
+    .loginf {
+      height: auto;
+      transform: translateY(0);
+    }
+    .signupf {
+      height: auto;
+      transform: translateY(0);
+      z-index: 0;
+      display: none;
+    }
+    #chk:checked ~ .main .loginf {
+      display: none;
+    }
+    #chk:checked ~ .main .signupf {
+      display: block;
+    }
+    .loginf label, .signupf label {
+      color: #573b8a;
+      font-size: 2rem;
+      font-weight: bold;
+      display: block;
+      text-align: center;
+      margin-bottom: 20px;
+      transition: .3s;
+      transform: scale(1);
+    }
+    .input {
+      width: 100%;
+      padding: 10px 15px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      outline: none;
+      font-size: 1rem;
+    }
+    .button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: #573b8a;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+    .button:hover {
+      background: #6d44b8;
+    }
+    .switch {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #573b8a;
+      cursor: pointer;
+      font-size: 1rem;
+      text-decoration: underline;
+    }
+    #chk {
+      display: none;
+    }
+    .back-arrow {
+      position: absolute;
+      top: 24px;
+      left: 32px;
+      z-index: 2;
+      color: #fff;
+      background: rgba(0,0,0,0.4);
+      border-radius: 50%;
+      padding: 10px 12px;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .back-arrow:hover {
+      background: #fff;
+      color: #573b8a;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- preloader -->
+  <div id="preloader">
+    <div class="wrapper">
+      <div class="box-wrap">
+        <div class="box one"></div>
+        <div class="box two"></div>
+        <div class="box three"></div>
+        <div class="box four"></div>
+        <div class="box five"></div>
+        <div class="box six"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="Login">
+    <a href="index.html" class="back-arrow" title="Back to Home">
+      <i class="fas fa-arrow-left"></i>
+    </a>
+    <video class="Login__img" autoplay muted loop playsinline>
+      <source src="https://videos.pexels.com/video-files/6688264/6688264-hd_1920_1080_25fps.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <input type="checkbox" id="chk" aria-hidden="true">
+    <div class="main">
+      <form class="signupf" autocomplete="off">
+        <label for="chk" aria-hidden="true">Sign up</label>
+        <input class="input" type="text" name="txt" placeholder="Username" required>
+        <input class="input" type="email" name="email" placeholder="Email" required>
+        <input class="input" type="password" name="pswd" placeholder="Password" required>
+        <button class="button" type="submit">Sign up</button>
+        <span class="switch" onclick="document.getElementById('chk').checked=false">Already have an account? Login</span>
+      </form>
+      <form class="loginf" autocomplete="off">
+        <label for="chk" aria-hidden="true">Login</label>
+        <input class="input" type="text" name="txt" placeholder="Username" required>
+        <input class="input" type="password" name="pswd" placeholder="Password" required>
+        <button class="button" type="submit">Login</button>
+        <span class="switch" onclick="document.getElementById('chk').checked=true">Don't have an account? Sign up</span>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.querySelector('.signupf').addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent the default form submission
+
+      // Simulate successful registration (replace with actual backend integration)
+      const username = document.querySelector('.signupf input[name="txt"]').value;
+      const email = document.querySelector('.signupf input[name="email"]').value;
+      const password = document.querySelector('.signupf input[name="pswd"]').value;
+
+      if (username && email && password) {
+        // Redirect to roles.html after successful registration
+        window.location.href = 'roles.html';
+      } else {
+        alert('Please fill in all fields.');
+      }
+    });
+  </script>
+</body>
+</html>

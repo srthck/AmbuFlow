@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard</title>
+    <link rel="stylesheet" href="src/css/driver.css">
+    <link rel="stylesheet" href="src/css/manage.css">
+    <link rel="shortcut icon" href="ambulance.png" type="image/x-icon">
+    <!-- Replace YOUR_GOOGLE_MAPS_API_KEY below. See README for setup instructions. -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY" async defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        #map {
+            width: 100%;
+            height: 320px;
+            display: none;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        #driverImage {
+            height: 320px;
+            margin-bottom: 20px;
+        }
+
+        /* Add a loading spinner for the map */
+        #loadingSpinner {
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="navbar-logo">
+                <img src="./images/manageLogo.png"></img>
+                <h2 style="display: flex;">ambu<p style="color: #3DBDEC;">Flow</p></h2>
+            </div>
+            <ul class="navbar-links">
+                <li><a href="hospital.html">Dashboard</a></li>
+                <li><a href="manage.html">Manage Status</a></li>
+                <li><a href="driver.html">Manage Driver</a></li>
+                <li><a href="ambtracker.html">Manage Ambulance</a></li>
+                <li id="logout"><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+            </ul>
+            <div class="resp" style="margin-right: 50px;">
+                <button id="dropdown"><i class="fa-solid fa-bars"></i></button>
+                <li id="logout"><a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket" style="color: white;"></i></a></li>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Dropdown -->
+    <div class="dropdown-menu">
+        <ul class="navbar-links2">
+            <li><a href="hospital.html">Dashboard</a></li>
+            <li><a href="manage.html">Manage Status</a></li>
+            <li><a href="driver.html">Manage Driver</a></li>
+            <li><a href="ambtracker.html">Manage Ambulance</a></li>
+        </ul>
+     </div>
+    
+
+    <div class="dashboard-container">
+        <h1>Welcome, <span id="driverName">Driver ___</span></h1>
+        <p id="status">You are currently: <strong id="availability">OFF DUTY</strong></p>
+        
+        <!-- Driver Image -->
+        <img src="images/driver-status-off.jpg" alt="Driver Image" id="driverImage">
+        
+        <!-- Google Map -->
+        <div id="map"></div>
+        
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner">Loading...</div>
+        
+        
+        <div class="toggle-container">
+            <label class="switch">
+                <input type="checkbox" id="availabilityToggle">
+                <span class="slider"></span>
+            </label>
+            <p>Availability</p>
+        </div>
+    </div>
+
+    <script>
+        let map, driverMarker;
+        const availabilityToggle = document.getElementById('availabilityToggle');
+        const availabilityText = document.getElementById('availability');
+        const statusText = document.getElementById('status');
+        const driverName = document.getElementById('driverName');
+        const driverImage = document.getElementById('driverImage');
+        const mapElement = document.getElementById('map');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        // Initialize the map
+        function initMap() {
+            loadingSpinner.style.display = "block"; // Show spinner
+            const mapOptions = {
+                zoom: 14,
+                center: { lat: 37.7749, lng: -122.4194 } // Example location: San Francisco
+            };
+            map = new google.maps.Map(mapElement, mapOptions);
+            driverMarker = new google.maps.Marker({
+                position: mapOptions.center,
+                map: map,
+                title: 'Driver Location'
+            });
+            loadingSpinner.style.display = "none"; // Hide spinner after map is loaded
+        }
+
+        // Set initial values (can be set dynamically later)
+        driverName.textContent = "XYZ";  // Example driver name
+        let isAvailable = false;
+
+        // Toggle availability function
+        availabilityToggle.addEventListener('change', () => {
+            isAvailable = availabilityToggle.checked;
+
+            if (isAvailable) {
+                availabilityText.textContent = "ON DUTY";
+                statusText.style.color = "green";
+                driverImage.style.display = "none"; // Hide the image
+                mapElement.style.display = "block"; // Show the map
+                initMap(); // Initialize the map
+            } else {
+                availabilityText.textContent = "OFF DUTY";
+                statusText.style.color = "red";
+                mapElement.style.display = "none"; // Hide the map
+                driverImage.style.display = "block"; // Show the image
+            }
+        });
+
+        // Function to update driver's location in real-time
+        function updateDriverLocation() {
+            // Simulate real-time location update
+            const newLat = 37.7749 + (Math.random() * 0.001 - 0.0005);
+            const newLng = -122.4194 + (Math.random() * 0.001 - 0.0005);
+            const newPosition = { lat: newLat, lng: newLng };
+            // Update the driver's marker position on the map
+            // Assuming you have a marker for the driver
+            driverMarker.setPosition(newPosition);
+            map.setCenter(newPosition);
+        }
+
+        // Call updateDriverLocation every 5 seconds only when map is initialized
+        setInterval(() => {
+            if (map && driverMarker) {
+                updateDriverLocation();
+            }
+        }, 5000);
+
+        function logout() {
+            const confirmLogout = confirm('Are you sure you want to logout?');
+            if (confirmLogout) {
+                localStorage.removeItem('userID');
+                localStorage.removeItem('JWTtoken');
+                window.location.href = 'index.html';
+                alert("Logged out successfully!");
+            }
+        }  
+
+        // Dropdown
+        let flag = false
+        document.getElementById('dropdown').addEventListener('click', () => {
+            const dropdown = document.querySelector('.dropdown-menu');
+            if (flag) {
+                dropdown.style.display = 'none';
+                flag = false;
+            } else {
+                dropdown.style.display = 'block';
+                flag = true;
+            }
+        });
+    </script>
+</body>
+</html>

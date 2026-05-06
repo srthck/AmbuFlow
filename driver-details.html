@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Details</title>
+    <link rel="stylesheet" href="src/css/roles.css">
+    <style>
+        body {
+            background: url('images/ambulance.png') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #0f0606;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background-color: rgba(254, 248, 248, 0.825);
+            padding: 15px 30px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 20px;
+            color: #000000;
+        }
+
+        #driverDetailsForm {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52,152,219,0.3);
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ambulance Driver Registration</h1>
+    <form id="driverDetailsForm">
+        <div class="form-group">
+            <label for="driverName">Full Name</label>
+            <input type="text" id="driverName" name="driverName" placeholder="Enter driver's full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="licenseNumber">Driver's License Number</label>
+            <input type="text" id="licenseNumber" name="licenseNumber" placeholder="Enter valid license number" required>
+        </div>
+
+        <div class="form-group">
+            <label for="vehicleNumber">Ambulance Registration Number</label>
+            <input type="text" id="vehicleNumber" name="vehicleNumber" placeholder="Enter ambulance registration number" required>
+        </div>
+
+        <button type="submit">Register Driver</button>
+    </form>
+    <script>
+        document.getElementById('driverDetailsForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Driver registration completed successfully!');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

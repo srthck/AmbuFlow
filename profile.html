@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="testp.css"> <!-- Link to your CSS file -->
+    <script src="testp.js" defer></script>
+    <title>Profile Page</title>
+
+    <style>
+        .home-btn {
+            position: absolute;
+            top: 24px;
+            left: 32px;
+            z-index: 2;
+            color: #2980b9;
+            background: #fff;
+            border-radius: 50%;
+            padding: 10px 12px;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: background 0.2s, color 0.2s;
+        }
+        .home-btn i {
+            color: #2980b9 !important;
+            font-size: 1.5rem;
+        }
+        .home-btn:hover {
+            background: #2980b9;
+            color: #fff;
+        }
+        .home-btn:hover i {
+            color: #fff !important;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <a href="index.html" class="home-btn" title="Back to Home">
+            <i class="fas fa-home"></i>
+        </a>
+        <div class="content-section">
+            <h2>Your Profile</h2>
+        </div>
+        <div class="profile-card">
+            <div class="profile-header">
+                <!-- Profile image will be set dynamically -->
+                <img id="profileImage" src="https://i.postimg.cc/NFFmtc9K/xnz-Mst5-V-400x400.jpg" alt="Profile Image" class="profile-image">
+
+                    <div class="profile-info">
+                        <!-- Profile info will be set dynamically -->
+                        <h3 id="profileName" class="profile-name">Joan Reed</h3>
+                        <p id="profileRole" class="profile-role">Role: Patient</p>
+                        <p id="profileEmail" class="profile-email">Email: joan.reed@example.com</p>
+                        <p id="profilePhone" class="profile-phone">Phone: +987 654 3210</p>
+                        <p id="profileEmergencyContact" class="profile-emergency-contact">Emergency Contact: +983 928 1988</p>
+                        <p id="profileDOB" class="profile-dob">Date of Birth: 02/02/02</p>
+                        <p id="profileGender" class="profile-gender">Gender: Male</p>
+                        <p id="profileLanguage" class="profile-language">Preferred Language: Hindi</p>
+                        <p id="profileBloodGroup" class="profile-blood-group">Blood Group: </p>
+                        <p id="last-active" class="profile-bio">Last active: </p>
+                    </div>
+                </div>
+                <a href="profileedit.html">
+                    <button class="edit-profile-btn edit_profiled">Edit Profile</button>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Account Details and other sections remain the same -->
+        <div class="content-section">
+            <h2>Account Details</h2>
+            <div class="profile-details">
+                <div class="profile-detail-card" id="addressCard">
+                    <h3>Address</h3>
+                    <p id="addressText" contenteditable="false">789 Pine Lane, Austin, TX 73301</p>
+                    <button class="edit-profile-btn" id="editAddressBtn">Edit</button>
+                    <button class="edit-profile-btn" id="saveAddressBtn" style="display:none;">Save</button>
+                </div>
+                <div class="profile-detail-card" id="passwordCard">
+                    <h3>Change Password</h3>
+                    <p id="passwordText" contenteditable="false">*****63</p>
+                    <button class="edit-profile-btn" id="editPasswordBtn">Edit</button>
+                    <button class="edit-profile-btn" id="savePasswordBtn" style="display:none;">Save</button>
+                </div>
+                <div class="profile-detail-card" id="privacyCard">
+                    <h3>Privacy Settings</h3>
+                    <p id="privacyText" contenteditable="false">Visibility Status: Public</p>
+                    <button class="edit-profile-btn" id="editPrivacyBtn">Edit</button>
+                    <button class="edit-profile-btn" id="savePrivacyBtn" style="display:none;">Save</button>
+                </div>
+                <div class="profile-detail-card" id="medicalCard">
+                    <h3>Medical History</h3>
+                    <p id="medicalText" contenteditable="false">Last Checkup: October 2024</p>
+                    <button class="edit-profile-btn" id="editMedicalBtn">Edit</button>
+                    <button class="edit-profile-btn" id="saveMedicalBtn" style="display:none;">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="content-section">
+            <h2>Notifications</h2>
+            <div class="card">
+                <p>Your profile has been updated successfully!</p>
+                <button class="edit-profile-btn">View Notification</button>
+            </div>
+            <div class="card">
+                <p>Rajesh Kumar has sent you a friend request. Accept or decline?</p>
+                <button class="edit-profile-btn">View Notification</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Add dark mode toggle button (top right corner) -->
+    <button class="light-dark-btn dark-mode-toggle" id="dark-mode-button" style="position: fixed; top: 24px; right: 32px; z-index: 10;">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Load saved profile information from localStorage
+            const savedName = localStorage.getItem("profileName");
+            const savedRole = localStorage.getItem("profileRole");
+            const savedEmail = localStorage.getItem("profileEmail");
+            const savedPhone = localStorage.getItem("profilePhone");
+            const savedEmergencyContact = localStorage.getItem("emergencyContact");
+            const savedDOB = localStorage.getItem("dob");
+            const savedGender = localStorage.getItem("gender");
+            const savedPreferredLanguage = localStorage.getItem("preferredLanguage");
+            const savedBloodGroup = localStorage.getItem("bloodGroup");
+            const savedAvatar = localStorage.getItem("selectedAvatar");
+            const savedLastActive = localStorage.getItem("lastActive"); // Load last active time
+
+            // Update profile information if it exists in localStorage
+            if (savedName) {
+                document.getElementById("profileName").textContent = savedName;
+            }
+            if (savedRole) {
+                document.getElementById("profileRole").textContent = `Role: ${savedRole}`;
+            }
+            if (savedEmail) {
+                document.getElementById("profileEmail").textContent = `Email: ${savedEmail}`;
+            }
+            if (savedPhone) {
+                document.getElementById("profilePhone").textContent = `Phone: ${savedPhone}`;
+            }
+            if (savedEmergencyContact) {
+                document.getElementById("profileEmergencyContact").textContent = `Emergency Contact: ${savedEmergencyContact}`;
+            }
+            if (savedDOB) {
+                document.getElementById("profileDOB").textContent = `Date of Birth: ${savedDOB}`;
+            }
+            if (savedGender) {
+                document.getElementById("profileGender").textContent = `Gender: ${savedGender}`;
+            }
+            if (savedPreferredLanguage) {
+                document.getElementById("profileLanguage").textContent = `Preferred Language: ${savedPreferredLanguage}`;
+            }
+            if (savedBloodGroup) {
+                document.getElementById("profileBloodGroup").textContent = `Blood Group: ${savedBloodGroup}`;
+            }
+
+            if (savedAvatar) {
+                document.getElementById("profileImage").src = savedAvatar;
+            }
+        });
+
+        // Address
+        const addressText = document.getElementById('addressText');
+        const editAddressBtn = document.getElementById('editAddressBtn');
+        const saveAddressBtn = document.getElementById('saveAddressBtn');
+        editAddressBtn.addEventListener('click', function() {
+            addressText.contentEditable = "true";
+            addressText.focus();
+            editAddressBtn.style.display = "none";
+            saveAddressBtn.style.display = "inline-block";
+        });
+        saveAddressBtn.addEventListener('click', function() {
+            addressText.contentEditable = "false";
+            editAddressBtn.style.display = "inline-block";
+            saveAddressBtn.style.display = "none";
+        });
+        // Password
+        const passwordText = document.getElementById('passwordText');
+        const editPasswordBtn = document.getElementById('editPasswordBtn');
+        const savePasswordBtn = document.getElementById('savePasswordBtn');
+        editPasswordBtn.addEventListener('click', function() {
+            passwordText.contentEditable = "true";
+            passwordText.focus();
+            editPasswordBtn.style.display = "none";
+            savePasswordBtn.style.display = "inline-block";
+        });
+        savePasswordBtn.addEventListener('click', function() {
+            passwordText.contentEditable = "false";
+            editPasswordBtn.style.display = "inline-block";
+            savePasswordBtn.style.display = "none";
+        });
+        // Privacy
+        const privacyText = document.getElementById('privacyText');
+        const editPrivacyBtn = document.getElementById('editPrivacyBtn');
+        const savePrivacyBtn = document.getElementById('savePrivacyBtn');
+        editPrivacyBtn.addEventListener('click', function() {
+            privacyText.contentEditable = "true";
+            privacyText.focus();
+            editPrivacyBtn.style.display = "none";
+            savePrivacyBtn.style.display = "inline-block";
+        });
+        savePrivacyBtn.addEventListener('click', function() {
+            privacyText.contentEditable = "false";
+            editPrivacyBtn.style.display = "inline-block";
+            savePrivacyBtn.style.display = "none";
+        });
+        // Medical
+        const medicalText = document.getElementById('medicalText');
+        const editMedicalBtn = document.getElementById('editMedicalBtn');
+        const saveMedicalBtn = document.getElementById('saveMedicalBtn');
+        editMedicalBtn.addEventListener('click', function() {
+            medicalText.contentEditable = "true";
+            medicalText.focus();
+            editMedicalBtn.style.display = "none";
+            saveMedicalBtn.style.display = "inline-block";
+        });
+        saveMedicalBtn.addEventListener('click', function() {
+            medicalText.contentEditable = "false";
+            editMedicalBtn.style.display = "inline-block";
+            saveMedicalBtn.style.display = "none";
+        });
+
+        // On page load, set theme from localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            // Debug: Check if script runs
+            console.log("Theme script loaded");
+
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+
+            const darkModeBtn = document.getElementById('dark-mode-button');
+            if (darkModeBtn) {
+                // Debug: Check if button is found
+                console.log("Dark mode button found");
+                darkModeBtn.addEventListener('click', function() {
+                    document.body.classList.toggle('dark-mode');
+                    // Debug: Check if toggling works
+                    console.log("Dark mode toggled");
+                    if (document.body.classList.contains('dark-mode')) {
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        localStorage.setItem('theme', 'light');
+                    }
+                });
+            } else {
+                console.log("Dark mode button NOT found");
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
+
+
